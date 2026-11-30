@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "query_id": "g01-Q8",
+  "domain": "films",
+  "query_type": "Q8",
+  "question": "How many films dealing with the Second World War were released in each decade?",
+  "language_expression": "the film deals with the Second World War",
+  "ground_truth_query": "SELECT DISTINCT ?entity ?group WHERE { ?entity ex:inSet ex:set-main ; ex:firstYear ?year ; wdt:P921/(wdt:P279|wdt:P361)* wd:Q362 . BIND(xsd:integer(FLOOR(?year / 10) * 10) AS ?group) }",
+  "grouping_query": "SELECT DISTINCT ?entity ?group WHERE { ?entity ex:inSet ex:set-main ; ex:firstYear ?year . BIND(xsd:integer(FLOOR(?year / 10) * 10) AS ?group) }",
+  "ground_truth_properties": ["P921"],
+  "hidden_properties": ["P921"]
+}

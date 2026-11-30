@@ -1,0 +1,13 @@
+{
+  "enabled": false,
+  "query_id": "g01-Q1",
+  "domain": "films",
+  "query_type": "Q1",
+  "question": "Which films are action films about the Second World War?",
+  "language_expression": "the film is an action film about the Second World War",
+  "ground_truth_query": "SELECT DISTINCT ?entity WHERE { ?entity ex:inSet ex:set-main ; wdt:P136/(wdt:P279)* wd:Q188473 ; wdt:P921/(wdt:P279|wdt:P361)* wd:Q362 . }",
+  "direct_query": "SELECT DISTINCT ?entity WHERE { ?entity ex:inSet ex:set-main ; wdt:P136 wd:Q188473 ; wdt:P921 wd:Q362 . }",
+  "ground_truth_properties": ["P136", "P921"],
+  "ground_truth_property_operator": "AND",
+  "hidden_properties": ["P136", "P921"]
+}

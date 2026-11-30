@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "query_id": "g01-Q6",
+  "domain": "films",
+  "query_type": "Q6",
+  "question": "Which film in the left set is based on which novel in the right set?",
+  "language_expression": "the film is based on the novel",
+  "ground_truth_query": "SELECT DISTINCT ?left ?right WHERE { ?left ex:inSet ex:set-q6_left ; wdt:P144 ?right . ?right ex:inSet ex:set-q6_right . }",
+  "ground_truth_properties": ["P144"],
+  "hidden_properties": ["P144"]
+}

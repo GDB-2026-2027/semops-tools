@@ -1,0 +1,2 @@
+rdflib==7.5.0
+jsonschema>=4.23,<5

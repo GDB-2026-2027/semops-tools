@@ -1,0 +1,22 @@
+{
+  "enabled": true,
+  "query_id": "g01-Q4",
+  "domain": "films",
+  "query_type": "Q4",
+  "question": "Which of these eight genres describe each film?",
+  "language_expression": "the genre that describes the film best",
+  "ground_truth_query": "SELECT DISTINCT ?entity ?label WHERE { ?entity ex:inSet ex:set-q4_input ; wdt:P136 ?genre . VALUES (?genre ?label) { (wd:Q130232 \"drama film\") (wd:Q93204 \"documentary film\") (wd:Q369747 \"war film\") (wd:Q188473 \"action film\") (wd:Q157443 \"comedy film\") (wd:Q2484376 \"thriller film\") (wd:Q200092 \"horror film\") (wd:Q471839 \"science fiction film\") } }",
+  "ground_truth_properties": ["P136"],
+  "hidden_properties": ["P136"],
+  "labels": ["drama film", "documentary film", "war film", "action film", "comedy film", "thriller film", "horror film", "science fiction film"],
+  "label_ids": {
+    "drama film": "Q130232",
+    "documentary film": "Q93204",
+    "war film": "Q369747",
+    "action film": "Q188473",
+    "comedy film": "Q157443",
+    "thriller film": "Q2484376",
+    "horror film": "Q200092",
+    "science fiction film": "Q471839"
+  }
+}

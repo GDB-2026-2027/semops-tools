@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "query_id": "g01-Q3",
+  "domain": "films",
+  "query_type": "Q3",
+  "question": "Among films whose director is British, which deal with the Second World War?",
+  "language_expression": "the film deals with the Second World War",
+  "restriction_query": "SELECT DISTINCT ?entity WHERE { VALUES ?country { wd:Q145 wd:Q174193 } ?entity ex:inSet ex:set-main ; wdt:P57 ?director . ?director wdt:P27 ?country . }",
+  "ground_truth_query": "SELECT DISTINCT ?entity WHERE { VALUES ?country { wd:Q145 wd:Q174193 } ?entity ex:inSet ex:set-main ; wdt:P57 ?director ; wdt:P921/(wdt:P279|wdt:P361)* wd:Q362 . ?director wdt:P27 ?country . }",
+  "direct_query": "SELECT DISTINCT ?entity WHERE { VALUES ?country { wd:Q145 wd:Q174193 } ?entity ex:inSet ex:set-main ; wdt:P57 ?director ; wdt:P921 wd:Q362 . ?director wdt:P27 ?country . }",
+  "ground_truth_properties": ["P921"],
+  "hidden_properties": ["P921"]
+}
