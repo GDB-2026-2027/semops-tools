@@ -93,7 +93,9 @@ def read_spec(path):
     errors = list(Draft202012Validator(SCHEMA).iter_errors(spec))
     require(not errors, "; ".join(f"{list(e.path)}: {e.message}" for e in errors))
     qtype = spec["query_type"]
-    require(spec["query_id"].endswith("-" + qtype), "query_id and query_type disagree")
+    require("/" not in spec["query_id"] and "\\" not in spec["query_id"]
+            and spec["query_id"] not in {".", ".."},
+            "query_id must be a single path component")
     require(set(spec["ground_truth_properties"]) <= set(spec["hidden_properties"]),
             "ground_truth_properties must be included in hidden_properties")
     for field, variables in (

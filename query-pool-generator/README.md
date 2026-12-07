@@ -31,7 +31,7 @@ Use a new output directory for every build. It must not already exist or be insi
 
 Copy a matching file from [`examples/`](examples/README.md) into your own directory and edit it. The examples are for `films`; change the queries and values as well as `domain` when working with `games`. The exact JSON rules are in [`query.schema.json`](query.schema.json). Q5 is not supported.
 
-Every enabled file needs `enabled`, `query_id`, `domain`, `query_type`, `question`, `language_expression`, `ground_truth_query`, `ground_truth_properties`, and `hidden_properties`. A `query_id` has the form `g01-Q1`, with your group number and a supported query type. The hidden properties must include every property in `ground_truth_properties`.
+Every enabled file needs `enabled`, `query_id`, `domain`, `query_type`, `question`, `language_expression`, `ground_truth_query`, `ground_truth_properties`, and `hidden_properties`. `query_id` can be any non-empty name that is unique among enabled files; it must not contain path separators because it is used as an output directory name. `query_type` is selected separately from the supported types. `ground_truth_properties` and `hidden_properties` must refer to Wikidata properties in the input graph (for example, `P136`); `hidden_properties` must include every property in `ground_truth_properties`.
 
 | Type | Variables selected by `ground_truth_query` | Other required fields |
 | --- | --- | --- |
