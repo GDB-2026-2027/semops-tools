@@ -45,6 +45,15 @@ The variable names and order must match the table. Q4's `?label` must be one of 
 
 For two or more ground-truth properties, add `"ground_truth_property_operator": "AND"` or `"OR"`; one property defaults to AND. Use joined SPARQL patterns for AND or `UNION` for OR. The SPARQL query defines which answers are true; the operator controls whether an input has enough property evidence to be evaluated. With OR, a proven positive can have only one listed property, while a negative needs them all. List the direct properties of the input entity (`?left` for joins), not properties of intermediate hierarchy nodes.
 
+**New Q6/Q7 option (not yet included in `student_manual.pdf`):** `left_set_query` and `right_set_query` can select the candidate entities on either side of the join. Each is optional, must select `?entity`, and must return the same nonempty set before and after properties are hidden. If omitted, the query type uses its original `q6_left`/`q6_right` or `q7_left`/`q7_right` set for that side, so existing specifications work unchanged. The generated `graph.nt` writes the right candidates as `q6_right` or `q7_right` memberships and the left candidates that pass property coverage as `q6_left` or `q7_left` memberships. For a self-join over the `main` entities, add:
+
+```json
+"left_set_query": "SELECT DISTINCT ?entity WHERE { ?entity ex:inSet ex:set-main . }",
+"right_set_query": "SELECT DISTINCT ?entity WHERE { ?entity ex:inSet ex:set-main . }"
+```
+
+The Q6/Q7 `ground_truth_query` must return only pairs from the selected candidates. All candidate pairs, including `(x, x)` in a self-join, are part of the evaluation universe; pairs absent from the ground truth are negatives. Property coverage still filters only the left candidates, so a query that needs a property on the right may have incomplete negative labels. On Q7 `eval`, omitting `left_set_query` keeps the original `pool_q7_left` subset. Supplying `left_set_query` makes all selected left candidates eligible for that pool, after property coverage filtering; no extra pool query is required.
+
 ## Read the output
 
 For `g01-Q1` on `data/dev`, the build writes `output-v1/graphs/films/dev/g01-Q1/`:

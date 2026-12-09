@@ -103,6 +103,8 @@ def read_spec(path):
         ("direct_query", ("entity",)),
         ("restriction_query", ("entity",)),
         ("grouping_query", ("entity", "group")),
+        ("left_set_query", ("entity",)),
+        ("right_set_query", ("entity",)),
     ):
         if field in spec:
             compiled(spec[field], variables)
@@ -151,6 +153,14 @@ def members(graph, name):
     result = {qid(s) for s in graph.subjects(IN_SET, URIRef(EX + "set-" + name))}
     require(result, f"Missing or empty RDF set: {name}")
     return result
+
+
+def selected_members(full, visible, query, name):
+    original = {qid(row[0]) for row in select(full, query, ("entity",))}
+    masked = {qid(row[0]) for row in select(visible, query, ("entity",))}
+    require(original, f"{name} must return a nonempty set")
+    require(original == masked, f"{name} changes after masking")
+    return original
 
 
 def covered_subjects(graph, properties, operator, positive_inputs):
@@ -286,14 +296,18 @@ def prepare_one(spec, source, stage, dataset):
     csv_name = qtype.lower() + ".csv"
 
     if qtype in ("Q6", "Q7"):
-        left_original = members(full, qtype.lower() + "_left")
-        right = members(full, qtype.lower() + "_right")
+        left_query = spec.get("left_set_query")
+        right_query = spec.get("right_set_query")
+        left_original = (selected_members(full, visible, left_query, "left_set_query")
+                         if left_query else members(full, qtype.lower() + "_left"))
+        right = (selected_members(full, visible, right_query, "right_set_query")
+                 if right_query else members(full, qtype.lower() + "_right"))
         left = left_original & covered
         if not left:
             warnings.append("No left inputs have every ground-truth property")
         all_pairs = {(qid(a), qid(b)) for a, b in raw}
         require(all(a in left_original and b in right for a, b in all_pairs),
-                "GT has pairs outside the prescribed join sets")
+                "GT has pairs outside the selected join sets")
         pairs = {(a, b) for a, b in all_pairs if a in left}
         size = len(left) * len(right)
         stats.update(n_left_original=len(left_original), n_left=len(left),
@@ -303,14 +317,20 @@ def prepare_one(spec, source, stage, dataset):
         coverage_base = left_original | right
         coverage_candidates = left_original
         if dataset == "eval":
-            pool_left = members(full, "pool_q7_left") if qtype == "Q7" else left_original
-            require(pool_left <= left_original, "Pool left set is not a subset of join left set")
+            if qtype == "Q7" and not left_query:
+                pool_left = members(full, "pool_q7_left")
+                require(pool_left <= left_original,
+                        "Pool left set is not a subset of join left set")
+            else:
+                pool_left = left_original
             pool_left &= left
             stats["pool"] = {"n_inputs_or_pairs": len(pool_left) * len(right),
                              "n_positives": sum(a in pool_left for a, _ in pairs)}
             if qtype == "Q7":
                 replace_set(visible, "pool_q7_left", pool_left)
         replace_set(visible, qtype.lower() + "_left", left)
+        if right_query:
+            replace_set(visible, qtype.lower() + "_right", right)
         columns, csv_rows = ("left", "right"), sorted(pairs)
     else:
         main_original = members(full, "main")
