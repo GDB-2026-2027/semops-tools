@@ -1,0 +1,32 @@
+{
+  "head": {
+    "vars": [
+      "film",
+      "novel"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "film": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q102235"
+        },
+        "novel": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q80817"
+        }
+      },
+      {
+        "film": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q104374134"
+        },
+        "novel": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q28524515"
+        }
+      }
+    ]
+  }
+}

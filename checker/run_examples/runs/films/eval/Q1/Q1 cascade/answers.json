@@ -1,0 +1,17 @@
+{
+  "head": {
+    "vars": [
+      "film"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "film": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q25506"
+        }
+      }
+    ]
+  }
+}

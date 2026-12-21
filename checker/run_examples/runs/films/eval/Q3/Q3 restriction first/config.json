@@ -1,0 +1,23 @@
+{
+  "group_id": "Team Unipd",
+  "domain": "films",
+  "data_set": "eval",
+  "query_set": "common",
+  "query_id": "Q3",
+  "run_id": "Q3 restriction first",
+  "is_reference": true,
+  "plan_params": {
+    "tau": "Title, screened description, and Wikipedia lead",
+    "evaluation_order": "restriction-first"
+  },
+  "reference_run_id": null,
+  "engine": "Oxigraph 0.5.11",
+  "model_oracle": "gemini-3.5-flash",
+  "model_proxy": null,
+  "language_expression": "the film deals with the Second World War",
+  "labels": null,
+  "n_input_bindings": 470,
+  "sample": null,
+  "shipped": true,
+  "wallclock_s": 34
+}

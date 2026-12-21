@@ -1,0 +1,31 @@
+{
+  "group_id": "Team Unipd",
+  "domain": "films",
+  "data_set": "eval",
+  "query_set": "common",
+  "query_id": "Q4",
+  "run_id": "Q4 reference",
+  "is_reference": true,
+  "plan_params": {
+    "tau": "Title, screened description, and Wikipedia lead"
+  },
+  "reference_run_id": null,
+  "engine": "Oxigraph 0.5.11",
+  "model_oracle": "gemini-3.5-flash",
+  "model_proxy": null,
+  "language_expression": "the genre that describes the film best",
+  "labels": [
+    "drama film",
+    "documentary film",
+    "war film",
+    "action film",
+    "comedy film",
+    "thriller film",
+    "horror film",
+    "science fiction film"
+  ],
+  "n_input_bindings": 3409,
+  "sample": null,
+  "shipped": true,
+  "wallclock_s": 235
+}

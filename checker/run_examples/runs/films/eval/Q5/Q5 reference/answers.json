@@ -1,0 +1,28 @@
+{
+  "head": {
+    "vars": [
+      "film",
+      "location"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "film": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2345"
+        },
+        "location": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q11299"
+        }
+      },
+      {
+        "film": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q18954"
+        }
+      }
+    ]
+  }
+}

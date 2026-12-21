@@ -1,0 +1,23 @@
+{
+  "group_id": "Team Unipd",
+  "domain": "films",
+  "data_set": "eval",
+  "query_set": "common",
+  "query_id": "Q7",
+  "run_id": "Q7 top-10 blocking",
+  "is_reference": false,
+  "plan_params": {
+    "tau": "Title, screened description, and Wikipedia lead",
+    "top_k": 10
+  },
+  "reference_run_id": null,
+  "engine": "Oxigraph 0.5.11",
+  "model_oracle": "gemini-3.5-flash",
+  "model_proxy": null,
+  "language_expression": "the film is based on the novel",
+  "labels": null,
+  "n_input_bindings": 400000,
+  "sample": null,
+  "shipped": true,
+  "wallclock_s": 316
+}

@@ -1,0 +1,38 @@
+{
+  "head": {
+    "vars": [
+      "film",
+      "genre"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "film": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2345"
+        },
+        "genre": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q130232"
+        }
+      },
+      {
+        "film": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q7216"
+        },
+        "genre": {
+          "type": "literal",
+          "value": "comedy film"
+        }
+      },
+      {
+        "film": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q11621"
+        }
+      }
+    ]
+  }
+}
