@@ -831,7 +831,12 @@ def _check_run(r, parts, err, warn):
         return info
     for f, typ in RUN_FIELDS.items():
         if f not in r:
-            if f not in ("run_details", "source_run_id", "pool_mode", "n_parse_retries"):
+            if f not in (
+                "run_details",
+                "source_run_id",
+                "pool_mode",
+                "n_parse_retries",
+            ):
                 err("run.%s is missing" % f)
         elif not _type_ok(r[f], typ):
             err("run.%s must be %s" % (f, _type_name(typ)))
@@ -859,10 +864,7 @@ def _check_run(r, parts, err, warn):
         for f in ("group_id", "domain", "data_set", "query_set", "query_id", "run_id")
     )
     if gid is not None and not _path_name_ok(gid):
-        err(
-            "run.group_id %s must be a valid visible file or folder name"
-            % _show(gid)
-        )
+        err("run.group_id %s must be a valid visible file or folder name" % _show(gid))
         gid = None
     for f, allowed in (
         ("domain", DOMAINS),
@@ -908,9 +910,7 @@ def _check_run(r, parts, err, warn):
     kind = KIND.get(t)
 
     if rid is not None and not _path_name_ok(rid):
-        err(
-            "run.run_id %s must be a valid visible file or folder name" % _show(rid)
-        )
+        err("run.run_id %s must be a valid visible file or folder name" % _show(rid))
     if parts is not None:
         pdom, pds, pqid, pname = parts
         for f, have, want in (
@@ -1329,11 +1329,22 @@ class Context(object):
         )  # group id -> repository root, for pool keys
         self.gateway_log = gateway_log
         self.gateway_calls, self.gateway_errors = ({}, {})
+        self.gateway_warnings = defaultdict(list)
         if gateway_log is not None:
-            self.gateway_calls, self.gateway_errors = gateway_calls_by_run(gateway_log)
+            self.gateway_calls, self.gateway_errors = gateway_calls_by_run(
+                gateway_log, self.gateway_warnings
+            )
         self._sets = {}
         self._keys = {}
         self.key_problems = defaultdict(list)  # key path -> [(level, message)]
+
+    def calls_for_run(self, run, run_id):
+        rid = local_name(run_id)
+        for error in self.gateway_errors.get(rid, []):
+            run.error(error)
+        for warning in self.gateway_warnings.get(rid, []):
+            run.warning(warning)
+        return self.gateway_calls.get(rid, [])
 
     def dataset(self, domain, data_set):
         if domain not in self.data:
@@ -1388,11 +1399,12 @@ def read_key_file(path, kind, problems):
     return rows
 
 
-def gateway_calls_by_run(log_path):
+def gateway_calls_by_run(log_path, warnings=None):
     """Read the gateway JSONL once and index normalized records by run ID.
 
     Malformed records associated with a run become errors for that run, not silent omissions.
     Bad JSON or records without a run ID are reported as global errors (key None).
+    If supplied, warnings collects token count adjustments by run ID.
     """
     grouped = defaultdict(list)
     errors = defaultdict(list)
@@ -1433,7 +1445,7 @@ def gateway_calls_by_run(log_path):
                 parse_ok = rec.get("parse_ok")
                 if parse_ok is not None:
                     parse_ok = _log_bool(parse_ok, "parse_ok", where)
-                tokens_in, tokens_out = _log_terminal_tokens(rec, parse_ok)
+                tokens_in, tokens_out, null_fields = _log_terminal_tokens(rec, parse_ok)
                 cache_hit = rec.get("cache_hit")
                 if cache_hit is not None:
                     cache_hit = _log_bool(cache_hit, "cache_hit", where)
@@ -1456,6 +1468,11 @@ def gateway_calls_by_run(log_path):
                     "%s: invalid gateway call for run %s: %s" % (where, rid, ex)
                 )
                 continue
+            if null_fields and warnings is not None:
+                warnings.setdefault(rid, []).append(
+                    "%s: null token counts (%s) for run %s, using 0"
+                    % (where, ", ".join(null_fields), rid)
+                )
             grouped[rid].append(call)
     return dict(grouped), dict(errors)
 
@@ -1568,9 +1585,7 @@ def load_split_run(config_path, root, ctx):
         run.error("split-format runs require --gateway-log /absolute/path/calls.jsonl")
         return run
     if isinstance(run_id, str):
-        for error in ctx.gateway_errors.get(local_name(run_id), []):
-            run.error(error)
-        calls = ctx.gateway_calls.get(local_name(run_id), [])
+        calls = ctx.calls_for_run(run, run_id)
     else:
         calls = []
     config.setdefault("source_run_id", None)
@@ -1613,10 +1628,8 @@ def _apply_external_sources(run, ctx):
     r = run.doc["run"]
     rid = r.get("run_id")
     if isinstance(rid, str) and ctx.gateway_log is not None:
-        for error in ctx.gateway_errors.get(local_name(rid), []):
-            run.error(error)
         # Gateway is authoritative when supplied, even for an all-in-one run file.
-        run.doc["calls"] = ctx.gateway_calls.get(local_name(rid), [])
+        run.doc["calls"] = ctx.calls_for_run(run, rid)
     elif "calls" not in run.doc:
         run.error("a run without embedded calls requires --gateway-log")
         run.doc["calls"] = []
@@ -1804,8 +1817,7 @@ def check_submission(sub, ctx):
             if rid in seen:
                 cycle = chain[seen[rid] :] + [rid]
                 run.error(
-                    "source_run_id chain contains a cycle: %s"
-                    % " -> ".join(cycle)
+                    "source_run_id chain contains a cycle: %s" % " -> ".join(cycle)
                 )
                 break
             seen[rid] = len(chain)
@@ -1859,11 +1871,7 @@ def check_submission(sub, ctx):
                 run.error("the answer key %s has errors" % rel)
 
     oracles = sorted(
-        {
-            r.info["model_oracle"]
-            for r in runs
-            if r.info.get("model_oracle") is not None
-        }
+        {r.info["model_oracle"] for r in runs if r.info.get("model_oracle") is not None}
     )
     if len(oracles) > 1:
         sub.problems.append(
@@ -2812,7 +2820,7 @@ def _log_bool(x, name, where):
 
 
 def _log_terminal_tokens(rec, parse_ok):
-    """Select the gateway's final generation usage, with support for older logs."""
+    """Select terminal usage and report which explicit null counts became zero."""
     names = ("tokens_in_final", "tokens_out_final")
     last = ("tokens_in_last", "tokens_out_last")
     if (
@@ -2827,10 +2835,13 @@ def _log_terminal_tokens(rec, parse_ok):
         ):
             raise ValueError("terminal token counts are required for a retried call")
         names = ("tokens_in", "tokens_out")
-    tokens_in, tokens_out = (rec.get(f) for f in names)
+    null_fields = [name for name in names if name in rec and rec[name] is None]
+    tokens_in, tokens_out = (
+        0 if name in null_fields else rec.get(name) for name in names
+    )
     if any(type(n) is not int or n < 0 for n in (tokens_in, tokens_out)):
         raise ValueError("%s/%s must be nonnegative integers" % names)
-    return tokens_in, tokens_out
+    return tokens_in, tokens_out, null_fields
 
 
 def calls_from_log(log_path, run_id):
@@ -2838,7 +2849,7 @@ def calls_from_log(log_path, run_id):
 
     This is no longer needed in split recording mode. Unlike the old helper,
     cache_hit, latency_s and the cache key are optional. The returned token
-    counts refer to the terminal generation. Missing token usage is an error.
+    counts refer to the terminal generation. Explicit null counts are zero.
     """
     grouped, errors = gateway_calls_by_run(log_path)
     want = local_name(run_id)
