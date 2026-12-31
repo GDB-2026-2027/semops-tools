@@ -1,0 +1,548 @@
+{
+  "format": "semops-pool-catalog/1",
+  "queries": [
+    {
+      "query_id": "g02-Q1",
+      "graph": "films_genre",
+      "domain": "films",
+      "query_type": "Q1",
+      "language_expression": "the film is an action film",
+      "input_set": "main"
+    },
+    {
+      "query_id": "g03-Q1",
+      "graph": "films_topic",
+      "domain": "films",
+      "query_type": "Q1",
+      "language_expression": "the film deals with violence",
+      "input_set": "main"
+    },
+    {
+      "query_id": "g04-Q1",
+      "graph": "films_genre",
+      "domain": "films",
+      "query_type": "Q1",
+      "language_expression": "the film is a crime film",
+      "input_set": "main"
+    },
+    {
+      "query_id": "g02-Q2",
+      "graph": "films_topic",
+      "domain": "films",
+      "query_type": "Q2",
+      "language_expression": "the film deals with serial killers",
+      "input_set": "main"
+    },
+    {
+      "query_id": "g04-Q2",
+      "graph": "films_topic",
+      "domain": "films",
+      "query_type": "Q2",
+      "language_expression": "the film is about organized crime",
+      "input_set": "main"
+    },
+    {
+      "query_id": "g02-Q3",
+      "graph": "films_genre",
+      "domain": "films",
+      "query_type": "Q3",
+      "language_expression": "the film is an action film",
+      "input_set": "main",
+      "restricted_input": true
+    },
+    {
+      "query_id": "g03-Q3",
+      "graph": "films_topic",
+      "domain": "films",
+      "query_type": "Q3",
+      "language_expression": "the film deals with violence",
+      "input_set": "main",
+      "restricted_input": true
+    },
+    {
+      "query_id": "g04-Q3",
+      "graph": "films_genre",
+      "domain": "films",
+      "query_type": "Q3",
+      "language_expression": "the film is a crime film",
+      "input_set": "main",
+      "restricted_input": true
+    },
+    {
+      "query_id": "g02-Q4",
+      "graph": "films_genre",
+      "domain": "films",
+      "query_type": "Q4",
+      "language_expression": "the genre that describes the film best",
+      "input_set": "q4_input_1",
+      "labels": [
+        {
+          "id": "Q959790",
+          "name": "crime film"
+        },
+        {
+          "id": "Q1054574",
+          "name": "romance film"
+        },
+        {
+          "id": "Q645928",
+          "name": "biographical film"
+        },
+        {
+          "id": "Q319221",
+          "name": "adventure film"
+        },
+        {
+          "id": "Q157394",
+          "name": "fantasy film"
+        },
+        {
+          "id": "Q842256",
+          "name": "musical film"
+        },
+        {
+          "id": "Q1200678",
+          "name": "mystery film"
+        },
+        {
+          "id": "Q2297927",
+          "name": "spy film"
+        }
+      ]
+    },
+    {
+      "query_id": "g03-Q4",
+      "graph": "films_topic",
+      "domain": "films",
+      "query_type": "Q4",
+      "language_expression": "the subject that describes the film",
+      "input_set": "q4_input",
+      "labels": [
+        {
+          "id": "Q765633",
+          "name": "aviation"
+        },
+        {
+          "id": "Q46952",
+          "name": "organized crime"
+        },
+        {
+          "id": "Q1712140",
+          "name": "revenge"
+        },
+        {
+          "id": "Q182154",
+          "name": "time travel"
+        },
+        {
+          "id": "Q484188",
+          "name": "serial killer"
+        }
+      ]
+    },
+    {
+      "query_id": "g04-Q4",
+      "graph": "films_genre",
+      "domain": "films",
+      "query_type": "Q4",
+      "language_expression": "the genre that describes the film best",
+      "input_set": "q4_input_2",
+      "labels": [
+        {
+          "id": "Q645928",
+          "name": "biographical film"
+        },
+        {
+          "id": "Q959790",
+          "name": "crime film"
+        },
+        {
+          "id": "Q1054574",
+          "name": "romance film"
+        },
+        {
+          "id": "Q319221",
+          "name": "adventure film"
+        },
+        {
+          "id": "Q157394",
+          "name": "fantasy film"
+        },
+        {
+          "id": "Q1200678",
+          "name": "mystery film"
+        }
+      ]
+    },
+    {
+      "query_id": "g02-Q6",
+      "graph": "films_genre",
+      "domain": "films",
+      "query_type": "Q6",
+      "language_expression": "the film and the novel share at least one fiction subgenre",
+      "left_set": "q6_left",
+      "right_set": "q6_right"
+    },
+    {
+      "query_id": "g03-Q6",
+      "graph": "films_language",
+      "domain": "films",
+      "query_type": "Q6",
+      "language_expression": "the film and the novel share at least one original language",
+      "left_set": "q6_left",
+      "right_set": "q6_right"
+    },
+    {
+      "query_id": "g04-Q6",
+      "graph": "films_adaptation_country",
+      "domain": "films",
+      "query_type": "Q6",
+      "language_expression": "the film is based on the novel and both works share a country of origin",
+      "left_set": "q6_left",
+      "right_set": "q6_right"
+    },
+    {
+      "query_id": "g02-Q7",
+      "graph": "films_genre",
+      "domain": "films",
+      "query_type": "Q7",
+      "language_expression": "the film and the novel share at least one fiction subgenre",
+      "left_set": "q7_left",
+      "right_set": "q7_right"
+    },
+    {
+      "query_id": "g03-Q7",
+      "graph": "films_language",
+      "domain": "films",
+      "query_type": "Q7",
+      "language_expression": "the film and the novel share at least one original language",
+      "left_set": "q7_left",
+      "right_set": "q7_right"
+    },
+    {
+      "query_id": "g04-Q7",
+      "graph": "films_adaptation_country",
+      "domain": "films",
+      "query_type": "Q7",
+      "language_expression": "the film is based on the novel and both works share a country of origin",
+      "left_set": "q7_left",
+      "right_set": "q7_right"
+    },
+    {
+      "query_id": "g02-Q8",
+      "graph": "films_genre",
+      "domain": "films",
+      "query_type": "Q8",
+      "language_expression": "the film is an action film",
+      "input_set": "main",
+      "source_query_id": "g02-Q1",
+      "group_by": "decade"
+    },
+    {
+      "query_id": "g03-Q8",
+      "graph": "films_topic",
+      "domain": "films",
+      "query_type": "Q8",
+      "language_expression": "the film deals with violence",
+      "input_set": "main",
+      "source_query_id": "g03-Q1",
+      "group_by": "decade"
+    },
+    {
+      "query_id": "g04-Q8",
+      "graph": "films_genre",
+      "domain": "films",
+      "query_type": "Q8",
+      "language_expression": "the film is a crime film",
+      "input_set": "main",
+      "source_query_id": "g04-Q1",
+      "group_by": "decade"
+    },
+    {
+      "query_id": "g05-Q1",
+      "graph": "games_genre",
+      "domain": "games",
+      "query_type": "Q1",
+      "language_expression": "the game is an adventure game",
+      "input_set": "main"
+    },
+    {
+      "query_id": "g06-Q1",
+      "graph": "games_genre",
+      "domain": "games",
+      "query_type": "Q1",
+      "language_expression": "the game is a sports video game",
+      "input_set": "main"
+    },
+    {
+      "query_id": "g05-Q2",
+      "graph": "games_genre",
+      "domain": "games",
+      "query_type": "Q2",
+      "language_expression": "the game is a real-time strategy game",
+      "input_set": "main"
+    },
+    {
+      "query_id": "g05-Q3",
+      "graph": "games_genre",
+      "domain": "games",
+      "query_type": "Q3",
+      "language_expression": "the game is an adventure game",
+      "input_set": "main",
+      "restricted_input": true
+    },
+    {
+      "query_id": "g06-Q3",
+      "graph": "games_genre",
+      "domain": "games",
+      "query_type": "Q3",
+      "language_expression": "the game is a sports video game",
+      "input_set": "main",
+      "restricted_input": true
+    },
+    {
+      "query_id": "g07-Q3",
+      "graph": "games_genre",
+      "domain": "games",
+      "query_type": "Q3",
+      "language_expression": "the game is an adventure game",
+      "input_set": "main",
+      "restricted_input": true
+    },
+    {
+      "query_id": "g08-Q3",
+      "graph": "games_genre",
+      "domain": "games",
+      "query_type": "Q3",
+      "language_expression": "the game is a sports video game",
+      "input_set": "main",
+      "restricted_input": true
+    },
+    {
+      "query_id": "g05-Q4",
+      "graph": "games_genre",
+      "domain": "games",
+      "query_type": "Q4",
+      "language_expression": "the genre that describes the game best",
+      "input_set": "q4_g05",
+      "labels": [
+        {
+          "id": "Q846224",
+          "name": "fighting game"
+        },
+        {
+          "id": "Q868217",
+          "name": "sports video game"
+        },
+        {
+          "id": "Q1610017",
+          "name": "simulation video game"
+        },
+        {
+          "id": "Q27670585",
+          "name": "science fiction video game"
+        },
+        {
+          "id": "Q1422746",
+          "name": "action role-playing game"
+        },
+        {
+          "id": "Q584105",
+          "name": "music video game"
+        }
+      ]
+    },
+    {
+      "query_id": "g06-Q4",
+      "graph": "games_genre",
+      "domain": "games",
+      "query_type": "Q4",
+      "language_expression": "the kind of gameplay that describes the game best",
+      "input_set": "q4_g06",
+      "labels": [
+        {
+          "id": "Q868217",
+          "name": "sports video game"
+        },
+        {
+          "id": "Q472055",
+          "name": "strategy video game"
+        },
+        {
+          "id": "Q1610017",
+          "name": "simulation video game"
+        },
+        {
+          "id": "Q4282636",
+          "name": "shooter game"
+        },
+        {
+          "id": "Q846224",
+          "name": "fighting game"
+        },
+        {
+          "id": "Q744038",
+          "name": "role-playing video game"
+        }
+      ]
+    },
+    {
+      "query_id": "g07-Q4",
+      "graph": "games_rating",
+      "domain": "games",
+      "query_type": "Q4",
+      "language_expression": "the ESRB age rating officially assigned to the game",
+      "input_set": "q4_g07",
+      "labels": [
+        {
+          "id": "Q14864328",
+          "name": "Everyone"
+        },
+        {
+          "id": "Q14864329",
+          "name": "Everyone 10+"
+        },
+        {
+          "id": "Q14864330",
+          "name": "Teen"
+        },
+        {
+          "id": "Q14864331",
+          "name": "Mature 17+"
+        }
+      ]
+    },
+    {
+      "query_id": "g08-Q4",
+      "graph": "games_genre",
+      "domain": "games",
+      "query_type": "Q4",
+      "language_expression": "the genre that describes the game best",
+      "input_set": "q4_g08",
+      "labels": [
+        {
+          "id": "Q380266",
+          "name": "third-person shooter"
+        },
+        {
+          "id": "Q846224",
+          "name": "fighting game"
+        },
+        {
+          "id": "Q1610017",
+          "name": "simulation video game"
+        },
+        {
+          "id": "Q1422746",
+          "name": "action role-playing game"
+        },
+        {
+          "id": "Q472055",
+          "name": "strategy video game"
+        }
+      ]
+    },
+    {
+      "query_id": "g05-Q6",
+      "graph": "games_series",
+      "domain": "games",
+      "query_type": "Q6",
+      "language_expression": "the game is part of the series and was released on a PlayStation platform",
+      "left_set": "q6_left",
+      "right_set": "q6_right"
+    },
+    {
+      "query_id": "g06-Q6",
+      "graph": "games_genre",
+      "domain": "games",
+      "query_type": "Q6",
+      "language_expression": "the game and the series share at least one gameplay genre",
+      "left_set": "q6_left",
+      "right_set": "q6_right"
+    },
+    {
+      "query_id": "g07-Q6",
+      "graph": "games_series",
+      "domain": "games",
+      "query_type": "Q6",
+      "language_expression": "the game is part of the series and was first released before 2010",
+      "left_set": "q6_left",
+      "right_set": "q6_right"
+    },
+    {
+      "query_id": "g08-Q6",
+      "graph": "games_genre_publisher",
+      "domain": "games",
+      "query_type": "Q6",
+      "language_expression": "the game and the series share at least one gameplay genre and at least one publisher",
+      "left_set": "q6_left",
+      "right_set": "q6_right"
+    },
+    {
+      "query_id": "g05-Q7",
+      "graph": "games_series",
+      "domain": "games",
+      "query_type": "Q7",
+      "language_expression": "the game is part of the series and was released on a PlayStation platform",
+      "left_set": "q7_left",
+      "right_set": "q7_right"
+    },
+    {
+      "query_id": "g06-Q7",
+      "graph": "games_genre",
+      "domain": "games",
+      "query_type": "Q7",
+      "language_expression": "the game and the series share at least one gameplay genre",
+      "left_set": "q7_left",
+      "right_set": "q7_right"
+    },
+    {
+      "query_id": "g07-Q7",
+      "graph": "games_series",
+      "domain": "games",
+      "query_type": "Q7",
+      "language_expression": "the game is part of the series and was first released before 2010",
+      "left_set": "q7_left",
+      "right_set": "q7_right"
+    },
+    {
+      "query_id": "g08-Q7",
+      "graph": "games_genre_publisher",
+      "domain": "games",
+      "query_type": "Q7",
+      "language_expression": "the game and the series share at least one gameplay genre and at least one publisher",
+      "left_set": "q7_left",
+      "right_set": "q7_right"
+    },
+    {
+      "query_id": "g05-Q8",
+      "graph": "games_genre",
+      "domain": "games",
+      "query_type": "Q8",
+      "language_expression": "the game is an adventure game",
+      "input_set": "main",
+      "source_query_id": "g05-Q1",
+      "group_by": "platform"
+    },
+    {
+      "query_id": "g06-Q8",
+      "graph": "games_genre",
+      "domain": "games",
+      "query_type": "Q8",
+      "language_expression": "the game is a sports video game",
+      "input_set": "main",
+      "source_query_id": "g06-Q1",
+      "group_by": "decade"
+    },
+    {
+      "query_id": "g07-Q8",
+      "graph": "games_genre",
+      "domain": "games",
+      "query_type": "Q8",
+      "language_expression": "the game is an adventure game",
+      "input_set": "main",
+      "source_query_id": "g05-Q1",
+      "group_by": "decade"
+    }
+  ]
+}

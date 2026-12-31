@@ -1,0 +1,228 @@
+{
+  "status": "PASS",
+  "archives": 8,
+  "queries": 42,
+  "gt_files": 84,
+  "true_solutions": 36373,
+  "source_dataset_manifest_entries": 219,
+  "source_gt_manifest_entries": 142,
+  "catalog_sha256": "6ff95ace8f079c48bccf81af7e4a632f383b81081798af24fef39c586c7a2e0f",
+  "gt_catalog_sha256": "dcd2731528d05db2213719ca2ef66bc744b2522d6d4f425526a693096c5cc0e8",
+  "gt_generation_backend": "oxigraph",
+  "includes_hidden": true,
+  "checker_included": false,
+  "sparql_templates": 42,
+  "cypher_templates": 42,
+  "g05_revised_inputs": [
+    {
+      "query_id": "g05-Q6",
+      "split": "dev",
+      "left": 50,
+      "right": 100,
+      "playstation_left": 24,
+      "old_input": 2400,
+      "new_input": 5000,
+      "gt_pairs": 24,
+      "gt_sha256": "6f51d6c515c7eae80c5359a3af0db57f4edff93c328b8915a9d6acdc60d5c27a",
+      "top10_ceiling": 1.0
+    },
+    {
+      "query_id": "g05-Q7",
+      "split": "dev",
+      "left": 200,
+      "right": 300,
+      "playstation_left": 83,
+      "old_input": 24900,
+      "new_input": 60000,
+      "gt_pairs": 83,
+      "gt_sha256": "dbcd57b3865ada163ba1798fa9ee655eaab223b542539613a762ac3f6c6e2582",
+      "top10_ceiling": 1.0
+    },
+    {
+      "query_id": "g05-Q6",
+      "split": "eval",
+      "left": 50,
+      "right": 100,
+      "playstation_left": 24,
+      "old_input": 2400,
+      "new_input": 5000,
+      "gt_pairs": 24,
+      "gt_sha256": "0acc8d2df81e9d28456b812a5aad546863098bbf3a544f246e09f8d38cd8b0c0",
+      "top10_ceiling": 1.0
+    },
+    {
+      "query_id": "g05-Q7",
+      "split": "eval",
+      "left": 400,
+      "right": 500,
+      "playstation_left": 200,
+      "old_input": 100000,
+      "new_input": 200000,
+      "gt_pairs": 200,
+      "gt_sha256": "19f5a225e47a91a7b93e538e0b5e4e0f15603f960f0e12adb12161e49b905998",
+      "top10_ceiling": 1.0
+    }
+  ],
+  "packages": [
+    {
+      "graph": "films_genre",
+      "file": "films_genre.zip",
+      "sha256": "c6625c204794d0bdc78cb4a90e240b7ac246ba58acc293fbc0fc8afb81b7906c",
+      "bytes": 16691476,
+      "query_count": 10,
+      "gt_files": 20,
+      "manifest_entries": 69,
+      "includes_hidden": true,
+      "sanitization": {
+        "dev": {
+          "descriptions_replaced": 1535,
+          "hidden_catalog_rows_removed": 2
+        },
+        "eval": {
+          "descriptions_replaced": 4701,
+          "hidden_catalog_rows_removed": 2
+        }
+      }
+    },
+    {
+      "graph": "films_topic",
+      "file": "films_topic.zip",
+      "sha256": "170abfcc9cf939483b402ed6472d43aea1dbf1d0e71734da365d9e03d7f86d10",
+      "bytes": 15008658,
+      "query_count": 6,
+      "gt_files": 12,
+      "manifest_entries": 53,
+      "includes_hidden": true,
+      "sanitization": {
+        "dev": {
+          "descriptions_replaced": 1000,
+          "hidden_catalog_rows_removed": 1
+        },
+        "eval": {
+          "descriptions_replaced": 3749,
+          "hidden_catalog_rows_removed": 1
+        }
+      }
+    },
+    {
+      "graph": "films_language",
+      "file": "films_language.zip",
+      "sha256": "aa7fbbbffd68dd5403e25bff849eeb20961d09c6627cc7ba0645d61684fc165f",
+      "bytes": 10938046,
+      "query_count": 2,
+      "gt_files": 4,
+      "manifest_entries": 37,
+      "includes_hidden": true,
+      "sanitization": {
+        "dev": {
+          "descriptions_replaced": 786,
+          "hidden_catalog_rows_removed": 2
+        },
+        "eval": {
+          "descriptions_replaced": 1519,
+          "hidden_catalog_rows_removed": 2
+        }
+      }
+    },
+    {
+      "graph": "films_adaptation_country",
+      "file": "films_adaptation_country.zip",
+      "sha256": "a5739a5a12269454030a88805130c3c59cbf03196a05f2c1a7196cf56deecc30",
+      "bytes": 10629629,
+      "query_count": 2,
+      "gt_files": 4,
+      "manifest_entries": 37,
+      "includes_hidden": true,
+      "sanitization": {
+        "dev": {
+          "descriptions_replaced": 667,
+          "hidden_catalog_rows_removed": 6
+        },
+        "eval": {
+          "descriptions_replaced": 1213,
+          "hidden_catalog_rows_removed": 6
+        }
+      }
+    },
+    {
+      "graph": "games_genre",
+      "file": "games_genre.zip",
+      "sha256": "16c5b1f876be3f41f341c2ed7cb397f420311af47309a636ed86ee5402673ac3",
+      "bytes": 6899849,
+      "query_count": 15,
+      "gt_files": 30,
+      "manifest_entries": 89,
+      "includes_hidden": true,
+      "sanitization": {
+        "dev": {
+          "descriptions_replaced": 1493,
+          "hidden_catalog_rows_removed": 2
+        },
+        "eval": {
+          "descriptions_replaced": 4379,
+          "hidden_catalog_rows_removed": 2
+        }
+      }
+    },
+    {
+      "graph": "games_series",
+      "file": "games_series.zip",
+      "sha256": "274c0fe17e8e7c4ebfca336a2e0729d92e6832be88c4e18466e9dd4032e1754e",
+      "bytes": 3141371,
+      "query_count": 4,
+      "gt_files": 8,
+      "manifest_entries": 45,
+      "includes_hidden": true,
+      "sanitization": {
+        "dev": {
+          "descriptions_replaced": 650,
+          "hidden_catalog_rows_removed": 2
+        },
+        "eval": {
+          "descriptions_replaced": 1050,
+          "hidden_catalog_rows_removed": 2
+        }
+      }
+    },
+    {
+      "graph": "games_rating",
+      "file": "games_rating.zip",
+      "sha256": "101211a26e8d413d0be73ad3f7d2869d4de4732bcc238ae1a6ada745bee048a0",
+      "bytes": 3814005,
+      "query_count": 1,
+      "gt_files": 2,
+      "manifest_entries": 33,
+      "includes_hidden": true,
+      "sanitization": {
+        "dev": {
+          "descriptions_replaced": 497,
+          "hidden_catalog_rows_removed": 2
+        },
+        "eval": {
+          "descriptions_replaced": 1671,
+          "hidden_catalog_rows_removed": 2
+        }
+      }
+    },
+    {
+      "graph": "games_genre_publisher",
+      "file": "games_genre_publisher.zip",
+      "sha256": "2c5bd426e6f5821f95265096e1a0aa81864b8e00182db687e209767850e8ae7d",
+      "bytes": 2650559,
+      "query_count": 2,
+      "gt_files": 4,
+      "manifest_entries": 37,
+      "includes_hidden": true,
+      "sanitization": {
+        "dev": {
+          "descriptions_replaced": 395,
+          "hidden_catalog_rows_removed": 12
+        },
+        "eval": {
+          "descriptions_replaced": 681,
+          "hidden_catalog_rows_removed": 11
+        }
+      }
+    }
+  ]
+}
